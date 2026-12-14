@@ -1,0 +1,177 @@
+<h1 align="center">◆ Monet</h1>
+
+<p align="center">
+  <b>A terminal network monitor for Linux and macOS.</b><br>
+  Live traffic, sockets, per-app flows, latency and events, in one keyboard-driven dashboard.<br>
+  One small binary. No dependencies. No root.
+</p>
+
+<p align="center">
+  <img src="docs/images/overview.png" alt="Monet overview: download, upload, socket and round-trip readouts above a mirrored traffic waveform, connection history and the busiest apps" width="900">
+</p>
+
+## Why Monet
+
+- **See who is using the network.** Flows are ranked by connection, remote IP or app, with live rates and session totals.
+- **Eight views, one keypress each.** Overview, links, sockets, system, flows, analytics, latency and an event log.
+- **Charts that read at a glance.** Download rises above the axis and upload falls below it; braille or block charts, your choice.
+- **Nothing to install around it.** Monet is built only on the Rust standard library and runs as your regular user.
+- **Fits the terminal you have.** Truecolor, 256-color, 16-color or no color; layouts adapt from 32×10 up.
+- **Scriptable.** `monet --once` prints a JSON snapshot, and piped output becomes a plain text report.
+
+## Install
+
+### Linux (Debian, Ubuntu)
+
+| Platform | Package |
+| --- | --- |
+| Intel/AMD (x86_64) | [`monet-0.3.0-linux-x86_64.deb`](releases/monet-0.3.0-linux-x86_64.deb) |
+| ARM64 (aarch64) | [`monet-0.3.0-linux-aarch64.deb`](releases/monet-0.3.0-linux-aarch64.deb) |
+
+```sh
+cd releases && sha256sum -c SHA256SUMS        # verify the download
+sudo apt install ./monet-0.3.0-linux-x86_64.deb   # use the aarch64 file on ARM64
+monet
+```
+
+### macOS (Apple Silicon and Intel)
+
+No packages are published for macOS, so build from source:
+
+```sh
+brew install rust          # or install rustup from https://rustup.rs
+git clone https://github.com/Hexopan-Lab/monet.git && cd monet
+./scripts/build.sh
+./monet
+sudo ln -sf "$PWD/monet" /usr/local/bin/monet   # optional: run `monet` from anywhere
+```
+
+### From source, anywhere
+
+Rust 1.74 or newer is all you need. The build works offline.
+
+```sh
+./scripts/build.sh && ./monet
+```
+
+Run Monet as your regular user in a UTF-8 terminal with `stty` available.
+
+## Usage
+
+```sh
+monet                    # open the dashboard
+monet --interval 500     # sample every 500 ms (250–10000, default 1000)
+monet --no-color         # keep the layout, drop the colors (NO_COLOR works too)
+monet --no-motion        # start without animation; useful over slow SSH
+monet --once             # print one JSON snapshot and exit
+monet | cat              # redirected output prints a plain interface report
+```
+
+## Views
+
+| Key | View | What it shows |
+| --- | --- | --- |
+| `1` | Overview | Download, upload, socket and TCP round-trip readouts, the mirrored traffic waveform, connection history and the busiest apps |
+| `2` | Links | A card per interface: live rates, sparklines, totals, packets/s, errors and drops, MAC, MTU, speed and addresses |
+| `3` | Sockets | Connection history, a state breakdown and a scrollable table with endpoints, state, process, PID and live rate |
+| `4` | System | Host details, DNS resolvers, collection notices, IPv4 routes and protocol counters |
+| `5` | Flows | The busiest transfers with live meters and session totals; group, sort and inspect them |
+| `6` | Analytics | Current, average, 95th percentile, peak and session volume; packets/s, faults, volume per link and link utilization |
+| `7` | Latency | Mean TCP round-trip and retransmit history, RTT histogram, TCP states, top remote ports, sockets by process and slowest peers |
+| `8` | Events | New remote connections and listeners, link changes, errors and drops, and traffic spikes |
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/flows.png" alt="Flows view: connections ranked by transfer rate with their owning process"><br><sub><b>5 · Flows</b> — who is talking to whom, and how fast</sub></td>
+    <td width="50%"><img src="docs/images/sockets.png" alt="Sockets view: connection history, state breakdown and the socket table"><br><sub><b>3 · Sockets</b> — every socket with its owner and live rate</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/analytics.png" alt="Analytics view: bandwidth summary, packet charts, faults and link utilization"><br><sub><b>6 · Analytics</b> — averages, percentiles, peaks and volume</sub></td>
+    <td><img src="docs/images/latency.png" alt="Latency view: round-trip history, RTT histogram, TCP states and slowest peers"><br><sub><b>7 · Latency</b> — round-trip times and retransmits</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/links.png" alt="Links view: one card per network interface"><br><sub><b>2 · Links</b> — one card per interface</sub></td>
+    <td><img src="docs/images/events.png" alt="Event log: connections, listeners, link changes, faults and spikes"><br><sub><b>8 · Events</b> — what changed, and when</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/system.png" alt="System view: host details, DNS resolvers, routes and protocol counters"><br><sub><b>4 · System</b> — host, DNS, routes and counters</sub></td>
+    <td><img src="docs/images/flow-detail.png" alt="Transfer detail: endpoints, live rate, session bytes, round-trip time and retransmits"><br><sub><b>Enter</b> in Flows — inspect one transfer</sub></td>
+  </tr>
+</table>
+
+Small terminals get compact layouts, and long views scroll with a position readout in the footer:
+
+<p align="center">
+  <img src="docs/images/compact.png" alt="Monet in a 64 by 20 terminal" width="460">
+</p>
+
+The screenshots show a scripted demo session with documentation-range addresses, not a real machine.
+
+## Keys
+
+| Key | Action |
+| --- | --- |
+| `1` – `8` | Switch view |
+| `[` / `]` | Cycle the interface the charts follow, including loopback |
+| `↑` / `↓` or `k` / `j` | Scroll the view or move the selection (`PgUp` / `PgDn` jump ten rows) |
+| `c` | Switch between braille and block charts |
+| `m` | Turn motion (the light sweep, pulse and shimmer) on or off |
+| `p` or `Space` | Pause or resume sampling |
+| `?` | Show every key; any key closes the panel |
+| `q` or `Ctrl+C` | Quit |
+
+In **Flows**:
+
+| Key | Action |
+| --- | --- |
+| `d` / `u` / `t` | Sort by download, upload or their total |
+| `g` | Group by connection, remote IP or process |
+| `b` | Switch between live bytes per second and session bytes |
+| `l` | Include loopback when other interfaces exist |
+| `Enter` | Inspect the selected row: endpoints, process and PID, byte counters, round-trip time and retransmits |
+
+<p align="center">
+  <img src="docs/images/help.png" alt="The key reference panel over the overview" width="700">
+</p>
+
+## How it measures
+
+**Linux.** Interface totals come from the kernel counters in `/proc/net/dev`. Sockets come from `/proc/net`, and per-connection bytes, round-trip times and retransmits come from TCP socket diagnostics (`SOCK_DIAG`) in the current network namespace. Per-connection download is received TCP data; upload is TCP data acknowledged by the peer. Process ownership depends on Linux permissions, so other users' sockets may show no owner, and it refreshes every five seconds. If the environment blocks socket diagnostics, Monet shows the error and keeps the interface charts.
+
+**macOS.** Per-connection bytes, round-trip times, retransmit counts and owning processes come from `nettop`; interface counters from `netstat -ibdn`; link details from `ifconfig -a`. Processes are shown by app name, so browser and Electron helpers count toward their app. Flows include TCP and QUIC. The headline download and upload count only the interfaces that carry the default route, which keeps bridges and most VPN setups from counting the same traffic twice. Idle tunnels and peer-to-peer links are hidden. macOS may hide hardware (MAC) addresses, in which case those fields stay blank.
+
+**Everywhere.**
+
+- The aggregate chart excludes loopback unless loopback is the only interface. Select a physical interface with `[` / `]` to measure that link alone, since virtual interfaces can count the same traffic twice.
+- Interface charts include UDP and network overhead; per-connection accounting covers TCP (and QUIC on macOS).
+- Session bytes are the deltas observed while sampling. Transfers that start and end between two samples can be missed, and up to 4,096 recently closed connections that moved data are kept.
+- Charts keep 300 samples and scale to the peak in their visible window. The event log keeps the latest 500 entries.
+- A spike is at least 1 MiB/s and four times the recent average. Errors and drops are logged at most once a minute per interface.
+- Link utilization needs an interface that reports its speed, which Wi-Fi often does not.
+
+## Development
+
+```sh
+cargo test --offline --locked      # unit and layout tests
+./scripts/build.sh                 # release build to ./monet
+python3 tests/smoke.py             # drives the real binary through a pseudo-terminal
+```
+
+Print every view as text for a quick visual check, on this machine or with the scripted demo session:
+
+```sh
+cargo test --offline preview -- --ignored --nocapture
+MONET_PREVIEW_DEMO=1 MONET_PREVIEW=120x36 cargo test --offline preview -- --ignored --nocapture
+```
+
+Regenerate the README images (needs Chrome or Chromium, and Pillow):
+
+```sh
+python3 scripts/screenshots.py
+```
+
+Build the Debian packages from release binaries for both Linux targets with `./scripts/package-release.sh`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
