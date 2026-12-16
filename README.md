@@ -172,6 +172,10 @@ python3 scripts/screenshots.py
 
 Build the Debian packages from release binaries for both Linux targets with `./scripts/package-release.sh`.
 
+## Sponsor
+
+If Monet is useful to you, you can [sponsor its development](https://github.com/sponsors/abedinia).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
