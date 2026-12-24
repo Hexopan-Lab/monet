@@ -1,8 +1,8 @@
 <h1 align="center">◆ Monet</h1>
 
 <p align="center">
-  <b>A terminal network monitor for Linux and macOS.</b><br>
-  Live traffic, sockets, per-app flows, latency and events, in one keyboard-driven dashboard.<br>
+  <b>A terminal upload, download, and bandwidth viewer for Linux and macOS.</b><br>
+  Live transfer rates, open sockets, per-app usage, round-trip time and interface stats, in one keyboard-driven dashboard.<br>
   One small binary. No dependencies. No root.
 </p>
 
@@ -12,7 +12,7 @@
 
 ## Why Monet
 
-- **See who is using the network.** Flows are ranked by connection, remote IP or app, with live rates and session totals.
+- **See which app is using your bandwidth.** Transfers are ranked by connection, remote IP or app, with live upload/download rates and session totals.
 - **Eight views, one keypress each.** Overview, links, sockets, system, flows, analytics, latency and an event log.
 - **Charts that read at a glance.** Download rises above the axis and upload falls below it; braille or block charts, your choice.
 - **Nothing to install around it.** Monet is built only on the Rust standard library and runs as your regular user.
@@ -82,7 +82,7 @@ monet | cat              # redirected output prints a plain interface report
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/flows.png" alt="Flows view: connections ranked by transfer rate with their owning process"><br><sub><b>5 · Flows</b> — who is talking to whom, and how fast</sub></td>
+    <td width="50%"><img src="docs/images/flows.png" alt="Flows view: connections ranked by transfer rate with their owning process"><br><sub><b>5 · Flows</b> — which app is uploading or downloading, and how fast</sub></td>
     <td width="50%"><img src="docs/images/sockets.png" alt="Sockets view: connection history, state breakdown and the socket table"><br><sub><b>3 · Sockets</b> — every socket with its owner and live rate</sub></td>
   </tr>
   <tr>
