@@ -1,5 +1,7 @@
 /target/
 /artifacts/
+/dist/
+/releases/
 *.log
 __pycache__/
 /.monet-build

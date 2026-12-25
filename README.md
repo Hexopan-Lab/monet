@@ -21,29 +21,50 @@
 
 ## Install
 
+Prebuilt packages and binaries are published on [GitHub Releases](https://github.com/Hexopan-Lab/monet/releases/latest) with a `SHA256SUMS` file.
+
 ### Linux (Debian, Ubuntu)
 
-| Platform | Package |
-| --- | --- |
-| Intel/AMD (x86_64) | [`monet-0.3.0-linux-x86_64.deb`](releases/monet-0.3.0-linux-x86_64.deb) |
-| ARM64 (aarch64) | [`monet-0.3.0-linux-aarch64.deb`](releases/monet-0.3.0-linux-aarch64.deb) |
+Download the `.deb` for `x86_64` or `aarch64` from the latest release:
 
 ```sh
-cd releases && sha256sum -c SHA256SUMS        # verify the download
-sudo apt install ./monet-0.3.0-linux-x86_64.deb   # use the aarch64 file on ARM64
+sudo apt install ./monet-*-linux-x86_64.deb     # use aarch64 on ARM64
+monet
+```
+
+### Linux (Fedora, RHEL, Rocky, AlmaLinux, openSUSE)
+
+Download the `.rpm` for `x86_64` or `aarch64` from the latest release:
+
+```sh
+sudo dnf install ./monet-*-linux-x86_64.rpm     # or: sudo rpm -i ./monet-*-linux-x86_64.rpm
+monet
+```
+
+### Linux (any distro, static binary)
+
+Download the `.tar.gz` for `x86_64` or `aarch64` from the latest release:
+
+```sh
+tar -xzf monet-*-linux-x86_64.tar.gz
+sudo install -m 0755 monet /usr/local/bin/monet
 monet
 ```
 
 ### macOS (Apple Silicon and Intel)
 
-No packages are published for macOS, so build from source:
+Download `monet-*-macos-aarch64.tar.gz` (Apple Silicon) or `monet-*-macos-x86_64.tar.gz` (Intel) from the latest release:
 
 ```sh
-brew install rust          # or install rustup from https://rustup.rs
-git clone https://github.com/Hexopan-Lab/monet.git && cd monet
-./scripts/build.sh
-./monet
-sudo ln -sf "$PWD/monet" /usr/local/bin/monet   # optional: run `monet` from anywhere
+tar -xzf monet-*-macos-aarch64.tar.gz           # use x86_64 on Intel Macs
+sudo install -m 0755 monet /usr/local/bin/monet
+monet
+```
+
+### Verify downloads
+
+```sh
+sha256sum -c --ignore-missing SHA256SUMS        # macOS: shasum -a 256 -c --ignore-missing SHA256SUMS
 ```
 
 ### From source, anywhere
@@ -170,7 +191,7 @@ Regenerate the README images (needs Chrome or Chromium, and Pillow):
 python3 scripts/screenshots.py
 ```
 
-Build the Debian packages from release binaries for both Linux targets with `./scripts/package-release.sh`.
+Package a built target locally into `dist/` with `./scripts/package-release.sh <target-triple>`. Releases are built and published automatically by GitHub Actions when a `v*` tag is pushed.
 
 ## Sponsor
 
