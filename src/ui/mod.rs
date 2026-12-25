@@ -319,7 +319,7 @@ impl App {
         let w = cv.w;
         let (start, end) = self.active_tab_span(w);
         let accent = self.view.accent();
-        let comet = self.animating().then(|| (self.tick as f32 * 1.6) % (w as f32 + 40.0) - 20.0);
+        let comet = self.animating().then_some((self.tick as f32 * 1.6) % (w as f32 + 40.0) - 20.0);
         for x in 0..w {
             let lit = x >= start && x < end;
             let mut color = if lit { accent } else { fade(LINE, 0.25) };
