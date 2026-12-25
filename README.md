@@ -21,7 +21,19 @@
 
 ## Install
 
-Prebuilt packages and binaries are published on [GitHub Releases](https://github.com/Hexopan-Lab/monet/releases/latest) with a `SHA256SUMS` file.
+### Quick install (Linux and macOS)
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Hexopan-Lab/monet/main/install.sh | sh
+```
+
+Pass `-v VERSION` or `-d DIR` (or set `MONET_VERSION` / `MONET_INSTALL_DIR`) to customize the install:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Hexopan-Lab/monet/main/install.sh | sh -s -- -d ~/.local/bin
+```
+
+Prebuilt packages and binaries are also published on [GitHub Releases](https://github.com/Hexopan-Lab/monet/releases/latest) with a `SHA256SUMS` file.
 
 ### Linux (Debian, Ubuntu)
 
